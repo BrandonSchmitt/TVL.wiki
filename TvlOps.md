@@ -26,6 +26,31 @@ The shapes of the tensor operands are expected to match.
 | :----: | ----------- |
 `result` | signless-integer-like
 
+### `tvl.and` (::mlir::tvl::AndOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.and` $lhs `,` $rhs attr-dict `:` type($result)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
 ### `tvl.constant` (::mlir::tvl::ConstantOp)
 
 constant
@@ -59,6 +84,31 @@ Syntax:
 
 ```
 operation ::= `tvl.div` $lhs `,` $rhs attr-dict `:` type($result)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
+### `tvl.eq` (::mlir::tvl::EqOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.eq` $lhs `,` $rhs attr-dict `:` type($lhs)
 ```
 
 
@@ -160,6 +210,104 @@ operation ::= `tvl.load` $memRef `[` $index `]` attr-dict `:` type($memRef)
 | :----: | ----------- |
 `result` | any type
 
+### `tvl.mask_count_false` (::mlir::tvl::MaskCountFalseOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.mask_count_false` $mask attr-dict `:` type($mask)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`mask` | vector of 1-bit signless integer values of ranks 1
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`count` | index
+
+### `tvl.mask_count_true` (::mlir::tvl::MaskCountTrueOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.mask_count_true` $mask attr-dict `:` type($mask)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`mask` | vector of 1-bit signless integer values of ranks 1
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`count` | index
+
+### `tvl.max` (::mlir::tvl::MaxOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.max` $lhs `,` $rhs attr-dict `:` type($result)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
+### `tvl.min` (::mlir::tvl::MinOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.min` $lhs `,` $rhs attr-dict `:` type($result)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
 ### `tvl.mul` (::mlir::tvl::MulOp)
 
 
@@ -185,6 +333,56 @@ operation ::= `tvl.mul` $lhs `,` $rhs attr-dict `:` type($result)
 | :----: | ----------- |
 `result` | signless-integer-like
 
+### `tvl.ne` (::mlir::tvl::NeOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.ne` $lhs `,` $rhs attr-dict `:` type($lhs)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
+### `tvl.or` (::mlir::tvl::OrOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.or` $lhs `,` $rhs attr-dict `:` type($result)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
 ### `tvl.print` (::mlir::tvl::PrintOp)
 
 print operation
@@ -193,7 +391,7 @@ print operation
 Syntax:
 
 ```
-operation ::= `tvl.print` $input attr-dict `:` type($input)
+operation ::= `tvl.print` $formatPointer `,` $input attr-dict `:` type($formatPointer) `,` type($input)
 ```
 
 The "print" builtin operation prints a given input integer, and produces no results.
@@ -202,7 +400,26 @@ The "print" builtin operation prints a given input integer, and produces no resu
 
 | Operand | Description |
 | :-----: | ----------- |
-`input` | 64-bit signless integer or index
+`formatPointer` | LLVM pointer type
+`input` | 8-bit signless integer or 16-bit signless integer or 32-bit signless integer or 64-bit signless integer or index
+
+### `tvl.rand` (::mlir::tvl::RandOp)
+
+Generates a random value
+
+
+Syntax:
+
+```
+operation ::= `tvl.rand` attr-dict `:` type($value)
+```
+
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`value` | 64-bit signless integer
 
 ### `tvl.rem` (::mlir::tvl::RemOp)
 
@@ -257,6 +474,199 @@ func @foo() -> i64 {
 | :-----: | ----------- |
 `input` | 64-bit signless integer
 
+### `tvl.srand` (::mlir::tvl::SRandOp)
+
+Seeds the random number generator
+
+
+Syntax:
+
+```
+operation ::= `tvl.srand` $seed attr-dict `:` type($seed)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`seed` | 32-bit signless integer
+
+### `tvl.sge` (::mlir::tvl::SgeOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.sge` $lhs `,` $rhs attr-dict `:` type($lhs)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
+### `tvl.sgt` (::mlir::tvl::SgtOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.sgt` $lhs `,` $rhs attr-dict `:` type($lhs)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
+### `tvl.shift_left` (::mlir::tvl::ShiftLeftOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.shift_left` $lhs `,` $rhs attr-dict `:` type($result)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
+### `tvl.shift_right_signed` (::mlir::tvl::ShiftRightSignedOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.shift_right_signed` $lhs `,` $rhs attr-dict `:` type($result)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
+### `tvl.shift_right_unsigned` (::mlir::tvl::ShiftRightUnsignedOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.shift_right_unsigned` $lhs `,` $rhs attr-dict `:` type($result)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
+### `tvl.sle` (::mlir::tvl::SleOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.sle` $lhs `,` $rhs attr-dict `:` type($lhs)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
+### `tvl.slt` (::mlir::tvl::SltOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.slt` $lhs `,` $rhs attr-dict `:` type($lhs)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
 ### `tvl.store` (::mlir::tvl::StoreOp)
 
 stores an element into a mem-ref
@@ -286,6 +696,324 @@ Syntax:
 
 ```
 operation ::= `tvl.sub` $lhs `,` $rhs attr-dict `:` type($result)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
+### `tvl.uge` (::mlir::tvl::UgeOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.uge` $lhs `,` $rhs attr-dict `:` type($lhs)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
+### `tvl.ugt` (::mlir::tvl::UgtOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.ugt` $lhs `,` $rhs attr-dict `:` type($lhs)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
+### `tvl.ule` (::mlir::tvl::UleOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.ule` $lhs `,` $rhs attr-dict `:` type($lhs)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
+### `tvl.ult` (::mlir::tvl::UltOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.ult` $lhs `,` $rhs attr-dict `:` type($lhs)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`lhs` | signless-integer-like
+`rhs` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | signless-integer-like
+
+### `tvl.vector_broadcast` (::mlir::tvl::VectorBroadcastOp)
+
+Broadcast a value to a vector
+
+
+Syntax:
+
+```
+operation ::= `tvl.vector_broadcast` $source attr-dict `:` type($source) `to` type($vector)
+```
+
+```mlir
+%0 = tvl.constant 1 : i64
+%1 = tvl.vector_broadcast %0 : vector<4xi64>
+```
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`source` | any type
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`vector` | vector of any type values
+
+### `tvl.vector_compress_store` (::mlir::tvl::VectorCompressStoreOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.vector_compress_store` $valueToStore `,` $mask `,` $base `[` $indices `]` attr-dict `:` type($valueToStore) `,` type($mask) `,` type($base)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`valueToStore` |  of ranks 1
+`mask` | vector of 1-bit signless integer values of ranks 1
+`base` | memref of any type values
+`indices` | index
+
+### `tvl.vector_extract_element` (::mlir::tvl::VectorExtractElementOp)
+
+Extracts one element from an 1-D vector
+
+
+Syntax:
+
+```
+operation ::= `tvl.vector_extract_element` $vector `[` $index `:` type($index) `]` attr-dict `:` type($vector)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`vector` | vector of any type values
+`index` | signless integer
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`element` | any type
+
+### `tvl.vector_gather` (::mlir::tvl::VectorGatherOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.vector_gather` $base `[` $indices `]` `[` $indexVector `]` attr-dict `:` type($base) `,` type($indexVector) `into` type($result)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`base` | memref of any type values
+`indices` | index
+`indexVector` | vector of integer values of ranks 1
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` |  of ranks 1
+
+### `tvl.vector_hadd` (::mlir::tvl::VectorHAddOp)
+
+"Horizontally" adds the elements of a vector into a scalar
+
+
+Syntax:
+
+```
+operation ::= `tvl.vector_hadd` $vector attr-dict `:` type($vector) `to` type($result)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`vector` | vector of any type values
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | any type
+
+### `tvl.vector_load` (::mlir::tvl::VectorLoadOp)
+
+Loads data from memory into a vector
+
+
+Syntax:
+
+```
+operation ::= `tvl.vector_load` $base `[` $indices `]` attr-dict `:` type($base) `,` type($result)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`base` | memref of any type values
+`indices` | index
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | vector of any type values
+
+### `tvl.vector_sequence` (::mlir::tvl::VectorSequenceOp)
+
+Initializes a vector with a sequence of integers
+
+
+Syntax:
+
+```
+operation ::= `tvl.vector_sequence` $offset attr-dict `:` type($offset) `in` type($result)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`offset` | signless-integer-like
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | vector of any type values
+
+### `tvl.vector_store` (::mlir::tvl::VectorStoreOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.vector_store` $vector `,` $base `[` $indices `]` attr-dict `:` type($base) `,` type($vector)
+```
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`vector` | vector of any type values
+`base` | memref of any type values
+`indices` | index
+
+### `tvl.xor` (::mlir::tvl::XOrOp)
+
+
+
+
+Syntax:
+
+```
+operation ::= `tvl.xor` $lhs `,` $rhs attr-dict `:` type($result)
 ```
 
 
