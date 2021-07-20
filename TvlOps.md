@@ -185,6 +185,41 @@ This is only valid if a function named "my_func" exists and takes two arguments.
 | :----: | ----------- |
 &laquo;unnamed&raquo; | 64-bit signless integer
 
+### `tvl.instant_elapsed` (::mlir::tvl::InstantElapsedOp)
+
+Returns the number of seconds elapsed since the given instant
+
+
+#### Operands:
+
+| Operand | Description |
+| :-----: | ----------- |
+`instant` | TVL struct type
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`result` | 64-bit signless integer
+
+### `tvl.instant_now` (::mlir::tvl::InstantNowOp)
+
+Retrieve the time
+
+
+Syntax:
+
+```
+operation ::= `tvl.instant_now` attr-dict `:` type($instant)
+```
+
+
+#### Results:
+
+| Result | Description |
+| :----: | ----------- |
+`instant` | TVL struct type
+
 ### `tvl.load` (::mlir::tvl::LoadOp)
 
 Load an element from a mem-ref
@@ -387,13 +422,6 @@ operation ::= `tvl.or` $lhs `,` $rhs attr-dict `:` type($result)
 
 print operation
 
-
-Syntax:
-
-```
-operation ::= `tvl.print` $formatPointer `,` $input attr-dict `:` type($formatPointer) `,` type($input)
-```
-
 The "print" builtin operation prints a given input integer, and produces no results.
 
 #### Operands:
@@ -401,7 +429,7 @@ The "print" builtin operation prints a given input integer, and produces no resu
 | Operand | Description |
 | :-----: | ----------- |
 `formatPointer` | LLVM pointer type
-`input` | 8-bit signless integer or 16-bit signless integer or 32-bit signless integer or 64-bit signless integer or index
+`input` | 8-bit signless integer or 16-bit signless integer or 32-bit signless integer or 64-bit signless integer or index or 64-bit float
 
 ### `tvl.rand` (::mlir::tvl::RandOp)
 
